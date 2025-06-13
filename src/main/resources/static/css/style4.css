@@ -1,0 +1,43 @@
+:root {
+    --background-color: #000000;
+    --text-color: #FFFFFF;
+    --link-color: #620471;
+    --spacing: 20px;           /* فاصله بین عناصر */
+    --top-padding: 80px;       /* فاصله محتوا از بالا */
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+
+    /* تنظیم موقعیت محتوای اصلی */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    /* فاصله از بالا قابل تنظیم */
+    padding-top: var(--top-padding);
+    text-align: center;
+    min-height: 100vh;
+}
+
+h1 {
+    margin-bottom: var(--spacing);
+    font-size: 28px;
+}
+
+p {
+    margin: var(--spacing) 0;  /* فاصله بین پاراگراف‌ها بالا و پایین */
+}
+
+a {
+    color: var(--link-color);
+    font-size: 18px;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}

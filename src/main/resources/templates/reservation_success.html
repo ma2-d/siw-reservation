@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<link rel="stylesheet" th:href="@{/css/styles2.css}">
+    <title>Reservation Successful</title>
+</head>
+<body>
+    <h2>Reservation Successful!</h2>
+	<div class="error-box">
+    <p>Your reservation has been completed successfully.</p>
+	<p>Reservation ID: <span th:text="${reservation.id}"></span></p>
+    <a th:href="@{/restaurants}">Back to Restaurants</a>
+    <br>
+    <a th:href="@{/reservations/new}">Make Another Reservation</a>
+	<a th:href="@{/reservations/details/{id}(id=${reservation.id})}">View Reservation Details</a>
+	</divclass="success-box">
+</body>
+</html>

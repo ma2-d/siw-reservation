@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<link rel="stylesheet" th:href="@{/css/styles1.css}">
+    <title>Reservation Error</title>
+</head>
+<body>
+    <h2 style="color: rgb(255, 0, 0);"> 	An  error has occurred!</h2>
+	<div class="error-box">
+    <p>This email is already in the system and has been registered before</p>
+    
+    <a th:href="@{/customers/login}">Return to the Login</a>
+	</div>
+</body>
+</html>

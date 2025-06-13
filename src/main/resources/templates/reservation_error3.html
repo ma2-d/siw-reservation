@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<link rel="stylesheet" th:href="@{/css/styles1.css}">
+    <title>Reservation Error</title>
+</head>
+<body>
+    <h2 style="color: red;">An error has occurred! </h2>
+	<div class="error-box">
+    <p>You cannot select more people than the table(s) capacity</p>
+    
+    <a th:href="@{/customers/reservations}">Return to the list of Reservations</a>
+</div>
+</body>
+</html>

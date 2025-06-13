@@ -1,0 +1,57 @@
+:root {
+    --primary-text: #FFFFFF;
+    --background-color: #000000;
+    --box-color: #620471;
+    --button-color: #620471;
+    --link-color: #FFFFFF;
+    --error-box: #7C0909;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--primary-text);
+    font-family: Arial, sans-serif;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+}
+
+h2 {
+    color: center(--primary-text);
+    margin-bottom: 50px;
+	font-size: 25px;
+	position: fixed;
+top: 150px;
+
+}
+
+.error-box {
+    background-color: var(--error-box); /* Fixing incorrect syntax */
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 600px;
+    font-size: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+    
+    /* Positioning options */
+    position: absolute; /* Or use fixed/relative */
+    top: 250px; /* Move down */
+    left: 50%; /* Center horizontally */
+    transform: translateX(-50%); /* Exact centering */
+}
+
+a {
+    color: var(--link-color);
+    text-decoration: underline;
+    font-size: 16px;
+}
+
+a:hover {
+    text-decoration: none;
+}

@@ -1,0 +1,108 @@
+:root {
+    --background-color: #000;
+    --text-color: #fff;
+    --card-color: #1e1e1e;
+    --accent-color: #620471;
+    --error-color: #e74c3c;
+    --max-width: 500px;
+    --spacing: 16px;
+	--link-color: #620471; 
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 50px 20px;
+	position: relative;
+}
+
+h2 {
+    font-size: 32px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+form {
+    width: 100%;
+    max-width: var(--max-width);
+    background-color: var(--card-color);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(98, 4, 113, 0.5);
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 16px;
+    text-align: left;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: var(--spacing);
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    background-color: #2d2d2d;
+    color: var(--text-color);
+}
+
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--accent-color);
+    color: white;
+    font-size: 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: #4a035a;
+}
+
+div[th] {
+    background-color: var(--error-color);
+    color: white;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    width: 100%;
+    max-width: var(--max-width);
+}
+
+form p {
+    font-size: 14px;
+    color: #ccc;
+    margin-bottom: var(--spacing);
+}
+.top-left-link {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    color: white;
+    background-color: var(--link-color);
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    z-index: 999;
+    font-weight: bold;
+}
+
+.top-left-link:hover {
+    background-color: #85008e;
+}
+

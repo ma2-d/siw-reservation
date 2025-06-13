@@ -1,0 +1,74 @@
+:root {
+    --background-color: #000000;
+    --text-color: #ffffff;
+    --link-color: #620471;
+    --card-background: #222;
+    --image-width: 300px;
+    --spacing: 50px;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+    padding: 50px;
+    text-align: center; /* محتوا وسط */
+    position: relative;
+}
+
+/* لینک ثابت بالا چپ */
+.top-left-link {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    color: white;
+    background-color: var(--link-color);
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    z-index: 999;
+    font-weight: bold;
+}
+
+.top-left-link:hover {
+    background-color: #85008e;
+}
+
+h2 {
+    margin-bottom: 30px;
+    font-size: 35px;
+}
+
+div[th] {
+    background-color: var(--card-background);
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: var(--spacing);
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+    display: inline-block; /* محتوا وسط */
+    text-align: center;
+}
+
+h3 a {
+    color: var(--link-color);
+    font-size: 22px;
+    text-decoration: none;
+}
+
+h3 a:hover {
+    text-decoration: underline;
+}
+
+img {
+    width: var(--image-width);
+    border-radius: 15px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.6;
+}

@@ -1,0 +1,65 @@
+:root {
+    --primary-text: #FFFFFF; /* White text */
+    --background-color: #000000; /* Black background */
+    --box-color: #620471; /* Purple boxes */
+    --button-color: #620471; /* Purple login button */
+    --link-color: #620471; /* Purple sign-up link */
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--primary-text);
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+h2 {
+    color: var(--primary-text);
+	font-size: 35px;
+}
+
+form {
+    background-color: var(--box-color);
+    padding: 20px;
+    border-radius: 5px;
+    width: 500px;
+    margin: auto;
+}
+form {
+    margin: auto;
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    color: var(--primary-text);
+}
+
+input {
+    width: 70%;
+    padding: 8px;
+    margin-top: 5px;
+}
+
+input[type="submit"] {
+    background-color: var(--button-color);
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+a {
+    color: var(--link-color);
+    text-decoration: none;
+	
+}
+
+a:hover {
+    text-decoration: underline;
+}

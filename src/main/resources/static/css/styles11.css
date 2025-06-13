@@ -1,0 +1,78 @@
+:root {
+    --background-color: #000000;
+    --text-color: #ffffff;
+    --table-header-bg: #620471;
+    --table-row-bg: #1f1f1f;
+    --border-color: #444;
+    --accent-color: #9b00b7;
+    --button-bg: #7a008c;
+    --button-hover-bg: #a100c1;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+h2 {
+    margin-bottom: 30px;
+    font-size: 28px;
+}
+
+table {
+    width: 90%;
+    margin: 0 auto 30px auto;
+    border-collapse: collapse;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.1);
+}
+
+th, td {
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    text-align: center;
+}
+
+thead {
+    background-color: var(--table-header-bg);
+}
+
+tbody tr {
+    background-color: var(--table-row-bg);
+}
+
+a {
+    color: var(--accent-color);
+    text-decoration: none;
+    margin: 0 5px;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+button {
+    background-color: var(--button-bg);
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background-color: var(--button-hover-bg);
+}
+
+form {
+    display: inline;
+}
+
+p {
+    margin-top: 20px;
+}
+

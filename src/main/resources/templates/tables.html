@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Select Tables</title>
+    <link rel="stylesheet" th:href="@{/css/styles7.css}">
+</head>
+<body>
+
+<!-- لینک ثابت به داشبورد -->
+<a href="/customers/dashboard" class="top-left-link">Dashboard</a>
+
+<h2>Tables</h2>
+
+<form th:action="@{'/restaurants/' + ${restaurantId} + '/tables/select'}" method="post">
+  <div th:each="table : ${tables}">
+    <input type="checkbox" name="tableIds" th:value="${table.id}" />
+    <span th:text="'Table ' + ${table.tableNumber} + ' (Capacity: ' + ${table.capacity} + ')'"></span><br/>
+  </div>
+  <button type="submit">Select Tables</button>
+</form>
+
+</body>
+</html>

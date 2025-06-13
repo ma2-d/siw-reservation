@@ -1,0 +1,80 @@
+:root {
+    --background-color: #000000;
+    --text-color: #ffffff;
+    --card-color: #1f1f1f;
+    --accent-color: #620471;
+    --input-bg: #333;
+    --input-border: #777;
+    --spacing: 18px;
+    --max-width: 500px;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 50px 20px;
+}
+
+h2 {
+    margin-bottom: 30px;
+    font-size: 28px;
+    text-align: center;
+}
+
+form {
+    background-color: var(--card-color);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 12px rgba(98, 4, 113, 0.4);
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: var(--max-width);
+}
+
+label {
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input,
+select {
+    padding: 10px;
+    margin-bottom: var(--spacing);
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    font-size: 15px;
+}
+
+button {
+    background-color: var(--accent-color);
+    color: white;
+    padding: 12px;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: #8a0aa2;
+}
+
+a {
+    margin-top: 25px;
+    color: var(--text-color);
+    text-decoration: underline;
+    font-size: 15px;
+}
+
+a:hover {
+    color: var(--accent-color);
+    text-decoration: none;
+}

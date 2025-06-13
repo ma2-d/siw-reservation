@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Reservation Error</title>
+	<link rel="stylesheet" th:href="@{/css/styles1.css}">
+</head>
+<body>
+    <h2 style="color: red;">An error has occurred! </h2>
+    
+    <p>The Edition form has already been submitted or has expired</p>
+    
+    <a th:href="@{/customers/reservations}">Return to the list of Reservations</a>
+	<a href="/customers/dashboard" class="top-left-link">Dashboard</a>
+
+</body>
+</html>

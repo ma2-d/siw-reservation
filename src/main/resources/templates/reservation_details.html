@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Reservation Details</title>
+	<link rel="stylesheet" th:href="@{/css/styles9.css}">
+</head>
+<body>
+    <h2>Reservation Details</h2>
+
+    <th:block th:if="${reservation != null}">
+        <th:block th:if="${reservation.customer != null}">
+            <p><strong>Customer:</strong> <span th:text="|${reservation.customer.firstName} ${reservation.customer.lastName}|"></span></p>
+            <p><strong>Email:</strong> <span th:text="${reservation.customer.email}"></span></p>
+        </th:block>
+
+        <p><strong>Date:</strong> 
+            <span th:text="${#temporals.format(reservation.date, 'dd/MM/yyyy')}"></span>
+        </p>
+        <p><strong>Time Slot:</strong> 
+            <span th:text="${reservation.timeSlot}"></span>
+        </p>
+
+        <p><strong>Number of People:</strong> <span th:text="${reservation.numberOfPeople}"></span></p>
+
+        <th:block th:if="${reservation.tables != null and !#lists.isEmpty(reservation.tables)}">
+            <p><strong>Restaurant:</strong> <span th:text="${reservation.tables[0].restaurant.name}"></span></p>
+            <p><strong>Address:</strong> <span th:text="${reservation.tables[0].restaurant.address}"></span></p>
+
+            <p><strong>Tables Reserved:</strong></p>
+            <ul>
+                <li th:each="table : ${reservation.tables}" th:text="|Table ${table.tableNumber}|"></li>
+            </ul>
+        </th:block>
+    </th:block>
+	<a href="/customers/dashboard" class="top-left-link">Dashboard</a>
+
+    <a href="/restaurants">Back to Restaurants</a>
+</body>
+</html>

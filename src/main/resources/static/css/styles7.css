@@ -1,0 +1,80 @@
+:root {
+    --background-color: #000000;
+    --text-color: #ffffff;
+    --card-color: #1e1e1e;
+    --button-color: #620471;
+    --card-spacing: 20px;
+    --max-width: 500px;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 50px 20px;
+}
+
+h2 {
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+form {
+    width: 100%;
+    max-width: var(--max-width);
+    background-color: #111;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(98, 4, 113, 0.5);
+}
+
+form > div {
+    background-color: var(--card-color);
+    padding: 15px;
+    margin-bottom: var(--card-spacing);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+}
+
+form > div input[type="checkbox"] {
+    margin-right: 15px;
+    transform: scale(1.2);
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    font-size: 18px;
+    background-color: var(--button-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    background-color: #4a035a;
+}
+.top-left-link {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    color: white;
+    background-color: #620471;
+    padding: 8px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    z-index: 1000;
+}
+
+.top-left-link:hover {
+    background-color: #85008e;
+}
+

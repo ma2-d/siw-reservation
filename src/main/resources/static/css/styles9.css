@@ -1,0 +1,79 @@
+:root {
+    --background-color: #000000;
+    --text-color: #ffffff;
+    --card-color: #620471;
+    --accent-color: #620471;
+    --link-color: #ffffff;
+    --max-width: 600px;
+    --spacing: 18px;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 50px 20px;
+    text-align: left;
+}
+
+h2 {
+    font-size: 32px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.details-card {
+    background-color: var(--card-color);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 12px rgba(98, 4, 113, 0.4);
+    width: 100%;
+    max-width: var(--max-width);
+}
+
+p {
+    font-size: 16px;
+    margin-bottom: var(--spacing);
+}
+
+ul {
+    padding-left: 20px;
+    margin-bottom: var(--spacing);
+}
+
+li {
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+a {
+    margin-top: 30px;
+    display: inline-block;
+    color: var(--link-color);
+    text-decoration: underline;
+    font-size: 16px;
+}
+
+a:hover {
+    color: var(--accent-color);
+    text-decoration: none;
+}
+.top-left-link {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    color: white;
+    background-color: var(--link-color);
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    z-index: 999;
+    font-weight: bold;
+}
+
+.top-left-link:hover {
+    background-color: #85008e;
+}

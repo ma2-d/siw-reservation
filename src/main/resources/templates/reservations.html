@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<link rel="stylesheet" th:href="@{/css/styles6.css}">
+    <title>Reservation Form</title>
+</head>
+<body>
+    <h2>Make a Reservation</h2>
+    <form th:action="@{/reservations/new}" method="post">
+        <label for="customerName">Name:</label>
+        <input type="text" id="customerName" name="customerName" required/><br/><br/>
+
+        <label for="date">Date:</label>
+        <input type="date" id="date" name="date" required/><br/><br/>
+
+        <label for="startTime">Start Time:</label>
+        <input type="time" id="startTime" name="startTime" required/><br/><br/>
+
+        <label for="endTime">End Time:</label>
+        <input type="time" id="endTime" name="endTime" required/><br/><br/>
+
+        <label for="numberOfPeople">Number of People:</label>
+        <input type="number" id="numberOfPeople" name="numberOfPeople" min="1" required/><br/><br/>
+
+        <label>Tables:</label><br/>
+        <div th:each="table : ${tables}">
+            <input type="checkbox" name="tableIds" th:value="${table.id}"/>
+            <span th:text="'Table ' + ${table.number} + ' (Capacity: ' + ${table.capacity} + ')'"></span><br/>
+        </div><br/>
+
+        <button type="submit">Submit Reservation</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<link rel="stylesheet" th:href="@{/css/styles.css}">
+    <meta charset="UTF-8" />
+    <title>Select Table</title>
+</head>
+<body>
+    <h1>Selected Table</h1>
+    <p>Table Number: <span th:text="${table.tableNumber}"></span></p>
+    <p>Capacity: <span th:text="${table.capacity}"></span></p>
+    <p>Status: <span th:text="${table.status}"></span></p>
+
+    <!-- اگر می‌خوای فرم رزرو میز بذاری، اینجا اضافه کن -->
+
+    <a th:href="@{/restaurants/{id}/tables(id=${table.restaurant.id})}">Back to Tables</a>
+</body>
+<a href="/customers/dashboard" class="top-left-link">Dashboard</a>
+
+</html>

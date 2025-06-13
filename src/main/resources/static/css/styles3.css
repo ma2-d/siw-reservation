@@ -1,0 +1,43 @@
+:root {
+    --background-color: #000000;
+    --text-color: #ffffff;
+    --link-color: #620471;
+    --link-hover: #620471;
+    --title-size: 36px;
+    --link-size: 20px;
+    --spacing: 15px;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+	padding-top: 80px;
+}
+
+h1 {
+    font-size: var(--title-size);
+    margin-bottom: var(--spacing);
+}
+
+p {
+    margin: var(--spacing) 0;
+}
+
+a {
+    color: var(--link-color);
+    font-size: var(--link-size);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--link-hover);
+    text-decoration: underline;
+}

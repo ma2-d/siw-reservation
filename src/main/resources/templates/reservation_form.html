@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Reservation Form</title>
+	<link rel="stylesheet" th:href="@{/css/styles8.css}">
+</head>
+<body>
+	<a href="/customers/dashboard" class="top-left-link">Dashboard</a>
+
+    <h2>Make a Reservation</h2>
+
+    <!-- نمایش خطا در صورت وجود -->
+    <div th:if="${error}" style="color: red;">
+        <p th:text="${error}"></p>
+    </div>
+
+    <form th:action="@{/reservations/new}" method="post">
+        <!-- ارسال ID میزهای انتخاب‌شده به صورت hidden -->
+        <div th:each="tableId : ${selectedTableIds}">
+            <input type="hidden" name="tableIds" th:value="${tableId}" />
+            <p>Selected Table ID: <span th:text="${tableId}"></span></p>
+        </div>
+
+        <!-- انتخاب تاریخ -->
+        <label for="date">Reservation Date:</label>
+        <input type="date" name="date" required /><br/>
+
+        <!-- انتخاب بازه زمانی (دو ساعته) -->
+        <label for="timeSlot">Time Slot:</label>
+        <select name="timeSlot" required>
+            <option value="">Select Time Slot</option>
+            <option value="10:00-12:00">10:00 - 12:00</option>
+            <option value="12:00-14:00">12:00 - 14:00</option>
+            <option value="14:00-16:00">14:00 - 16:00</option>
+            <option value="16:00-18:00">16:00 - 18:00</option>
+            <option value="18:00-20:00">18:00 - 20:00</option>
+            <option value="20:00-22:00">20:00 - 22:00</option>
+        </select><br/>
+
+        <!-- تعداد افراد -->
+        <label for="numberOfPeople">Number of People:</label>
+        <input type="number" name="numberOfPeople" min="1" required /><br/>
+
+        <button type="submit">Submit Reservation</button>
+    </form>
+</body>
+
+</html>

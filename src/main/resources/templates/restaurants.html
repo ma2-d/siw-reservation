@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Restaurants</title>
+    <link rel="stylesheet" th:href="@{/css/styles6.css}">
+</head>
+<body>
+
+<!-- لینک ثابت به داشبورد -->
+<a href="/customers/dashboard" class="top-left-link">Dashboard</a>
+
+<h2>Restaurants</h2>
+
+<div th:each="restaurant : ${restaurants}" style="margin-bottom: 80px;">
+    <h3>
+        <a th:href="@{'/restaurants/' + ${restaurant.id} + '/tables'}"
+           th:text="${restaurant.name}"></a>
+    </h3>
+
+    <img th:src="@{${restaurant.imageUrl}}" alt="Restaurant Photo" width="300"/>
+
+    <p th:text="${restaurant.description}"></p>
+</div>
+
+</body>
+</html>

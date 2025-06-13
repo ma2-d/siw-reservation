@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Reservation Error</title>
+	<link rel="stylesheet" th:href="@{/css/styles1.css}">
+</head>
+<body>
+    <h2 style="color: red;">An error has occurred! </h2>
+	<div class="error-box">
+    <p>You cannot change the time of this reservation to the past!</p>
+    
+    <a th:href="@{/customers/reservations}">Return to the list of Reservations</a>
+	</div>
+</body>
+</html>

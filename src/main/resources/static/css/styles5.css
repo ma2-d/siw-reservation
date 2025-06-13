@@ -1,0 +1,80 @@
+:root {
+    --background-color: #000000;
+    --text-color: #FFFFFF;
+    --box-color: #620471;
+    --button-color: #620471;
+    --link-color: #620471;
+
+    --form-width: 400px;       /* عرض فرم */
+    --form-padding: 25px;      /* فاصله داخلی فرم */
+    --top-padding: 80px;       /* فاصله فرم از بالا */
+    --spacing: 15px;           /* فاصله بین عناصر */
+    --font-size: 16px;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: var(--top-padding);
+    min-height: 100vh;
+    text-align: center;
+}
+
+h2 {
+    font-size: 30px;
+    margin-bottom: var(--spacing);
+}
+
+form {
+    background-color: var(--box-color);
+    padding: var(--form-padding);
+    border-radius: 8px;
+    width: var(--form-width);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+label {
+    align-self: flex-start;
+    margin-top: var(--spacing);
+    font-size: var(--font-size);
+}
+
+input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    font-size: var(--font-size);
+}
+
+input[type="submit"] {
+    background-color: var(--button-color);
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    margin-top: var(--spacing);
+}
+
+input[type="submit"]:hover {
+    background-color: #7a1d89;
+}
+
+p {
+    margin-top: var(--spacing);
+    font-size: var(--font-size);
+}
+
+a {
+    color: var(--link-color);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
