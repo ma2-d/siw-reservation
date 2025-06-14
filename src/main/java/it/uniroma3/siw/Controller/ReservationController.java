@@ -92,6 +92,7 @@ public class ReservationController {
            
             return "reservation_error2";
         }
+        
 
         reservationService.save(reservation);
         session.removeAttribute("reservationFormAllowed");

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/css/styles1.css}">
+    <title>Reservation Error</title>
+</head>
+<body>
+
+    <h2>This reservation is not editable!</h2>
+
+    <div class="error-box">
+        <p>The table is reserved for this time.</p>
+    </div>
+
+    <div class="link-group">
+		<a th:href="@{/restaurants}">Return list of Restaurants</a>
+		<a th:href="@{/customers/dashboard}">Return to Dashboard</a>
+    </div>
+
+</body>
+</html>

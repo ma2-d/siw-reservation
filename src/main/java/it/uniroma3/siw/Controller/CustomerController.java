@@ -47,13 +47,15 @@ public class CustomerController {
     }
 
     @GetMapping("/dashboard")
-    public String showDashboard(HttpSession session) {
+    public String showDashboard(HttpSession session, Model model) {
         Customer customer = (Customer) session.getAttribute("loggedInCustomer");
         if (customer == null) {
             return "redirect:/customers/login";
         }
+        model.addAttribute("firstName", customer.getFirstName());
         return "dashboard";
     }
+
 
     @GetMapping("/signup")
     public String showSignupForm(Model model) {
@@ -182,6 +184,20 @@ public class CustomerController {
         if (updatedReservation.getNumberOfPeople() > totalCapacity) {
             return "reservation_error2";
         }
+        if (updatedReservation.getDate().isBefore(LocalDate.now())) {
+            return "reservation_error";
+        }
+        for (RestaurantTable table : tables) {
+            if (reservationService.isTableReservedForAnotherReservation(
+                    table.getId(),
+                    updatedReservation.getDate(),
+                    updatedReservation.getTimeSlot(),
+                    existingReservation.getId())) {
+                return "reservation_error_conf";  // صفحه خطای مناسب
+            }
+        }
+
+        
 
         // بروزرسانی اطلاعات
         existingReservation.setDate(updatedReservation.getDate());
