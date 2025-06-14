@@ -29,7 +29,7 @@ h2 {
     background-color: var(--card-color);
     padding: 30px;
     border-radius: 12px;
-    box-shadow: 0 0 12px rgba(98, 4, 113, 0.4);
+    box-shadow: 0 0 12px rgb(98, 4, 113);
     width: 100%;
     max-width: var(--max-width);
 }
@@ -65,7 +65,7 @@ a:hover {
     position: fixed;
     top: 20px;
     left: 20px;
-    color: white;
+    color: rgb(98, 4, 113);
     background-color: var(--link-color);
     padding: 8px 14px;
     border-radius: 8px;

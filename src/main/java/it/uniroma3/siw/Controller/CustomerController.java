@@ -153,38 +153,47 @@ public class CustomerController {
 
 
 
-    @PostMapping("reservations/edit/{id}")
+    @PostMapping("/reservations/edit/{id}")
     public String updateReservation(@PathVariable Long id,
-                                    @ModelAttribute("reservation") Reservation updatedReservation,HttpSession session,
-                                    Model model) {
+                                    @ModelAttribute("reservation") Reservation updatedReservation,
+                                    HttpSession session) {
+
         Customer customer = (Customer) session.getAttribute("loggedInCustomer");
         if (customer == null) {
             return "redirect:/customers/login";
         }
-        if ( updatedReservation.getDate().isBefore(LocalDate.now())) {
-           
-            return "reservation_error1";
+
+        Reservation existingReservation = reservationService.findByIdWithTables(id);
+        if (existingReservation == null || !existingReservation.getCustomer().getId().equals(customer.getId())) {
+            return "error";
         }
-        int totalCapacity = updatedReservation.getTables()
-                .stream()
-                .mapToInt(RestaurantTable::getCapacity)
-                .sum();
-        
-        if (updatedReservation.getNumberOfPeople() > totalCapacity) {
-            model.addAttribute("message", "تعداد افراد واردشده بیشتر از ظرفیت میزهای انتخاب‌شده است.");
+
+        // اجازه فقط یک‌بار ویرایش
+        if (existingReservation.getEditCount() >= 1) {
+        	 return "redirect:/customers/reservations";
+        }
+
+        List<RestaurantTable> tables = existingReservation.getTables();
+        if (tables == null || tables.isEmpty()) {
             return "reservation_error3";
         }
-        
-    	
-    	Reservation result = reservationService.updateReservation(id, updatedReservation);
 
-        if (result == null) {
-            model.addAttribute("error", "This reservation cannot be edited anymore.");
-            return "redirect:/customers/reservations";
+        int totalCapacity = tables.stream().mapToInt(RestaurantTable::getCapacity).sum();
+        if (updatedReservation.getNumberOfPeople() > totalCapacity) {
+            return "reservation_error2";
         }
+
+        // بروزرسانی اطلاعات
+        existingReservation.setDate(updatedReservation.getDate());
+        existingReservation.setTimeSlot(updatedReservation.getTimeSlot());
+        existingReservation.setNumberOfPeople(updatedReservation.getNumberOfPeople());
+        existingReservation.setEditCount(existingReservation.getEditCount() + 1); // افزایش شمارنده
+
+        reservationService.save(existingReservation);
 
         return "redirect:/customers/reservations";
     }
+
 
     }
     

@@ -70,4 +70,7 @@ public class ReservationService {
     public void deleteReservation(Long id) {
         reservationRepository.deleteById(id);
     }
+    public Reservation findByIdWithTables(Long id) {
+        return reservationRepository.findByIdWithTables(id);
+    }
 }

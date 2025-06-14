@@ -6,7 +6,7 @@
 </head>
 <body>
     <h2>Edit Reservation</h2>
-
+	<p style="color: red; font-weight: bold;">You can only edit your reservation once.</p>
     <form th:action="@{/customers/reservations/edit/{id}(id=${reservation.id})}" 
           th:object="${reservation}" method="post">
 

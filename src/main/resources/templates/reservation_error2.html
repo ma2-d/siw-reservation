@@ -2,14 +2,17 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <title>Reservation Error</title>
-	<link rel="stylesheet" th:href="@{/css/styles1.css}">
+	<link rel="stylesheet" th:href="@{/css/Styles1.css}">
 </head>
 <body>
     <h2 style="color: red;">An error has occurred! </h2>
 	<div class="error-box">
     <p>You cannot select more people than the table(s) capacity</p>
     
-    <a th:href="@{/customers/dashboard}">Return to the Dashboard</a>
+	</div>
+	<div class="link-group">
+	<a th:href="@{/restaurants}">Return list of Restaurants</a>
+	<a th:href="@{/customers/dashboard}">Return to the Dashboard</a>
 	</div>
 	</body>
 </html>
