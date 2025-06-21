@@ -5,7 +5,6 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import it.uniroma3.siw.Model.Customer;
 import it.uniroma3.siw.Model.Reservation;
 import it.uniroma3.siw.Repository.ReservationRepository;
 import jakarta.transaction.Transactional;
@@ -58,8 +57,8 @@ public class ReservationService {
         return reservationRepository.findById(id).orElse(null);
     }
 
-    public List<Reservation> findByCustomer(Customer customer) {
-        return reservationRepository.findByCustomer(customer);
+    public List<Reservation> findByCustomerId(Long customerId) {
+        return reservationRepository.findByCustomerId(customerId);
     }
 
     public void delete(Reservation reservation) {

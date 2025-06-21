@@ -33,25 +33,34 @@ public class CustomerController {
         model.addAttribute("customer", new Customer());
         return "login";
     }
-
     @PostMapping("/login")
     public String loginCustomer(@ModelAttribute Customer customer, Model model, HttpSession session) {
         Optional<Customer> found = customerService.findByEmailAndPassword(customer.getEmail(), customer.getPassword());
         if (found.isPresent()) {
-            session.setAttribute("loggedInCustomer", found.get());
-            return "redirect:/customers/dashboard";
+            Customer loggedInCustomer = found.get();
+            session.setAttribute("loggedInCustomerId", loggedInCustomer.getId());  // فقط id
+            // یا session.setAttribute("loggedInCustomer", loggedInCustomer);  // کل شیء کاربر
+            return "redirect:/customers/dashboard/" + loggedInCustomer.getId();
         } else {
             model.addAttribute("error", "Invalid email or password");
             return "login";
         }
+        
     }
 
-    @GetMapping("/dashboard")
-    public String showDashboard(HttpSession session, Model model) {
-        Customer customer = (Customer) session.getAttribute("loggedInCustomer");
-        if (customer == null) {
-            return "redirect:/customers/login";
-        }
+
+
+
+    @GetMapping("/dashboard/{id}")
+    public String showDashboard(@PathVariable Long id,HttpSession session, Model model) {
+    	Long customerId = (Long) session.getAttribute("loggedInCustomerId");
+    	if (customerId == null) {
+    	    return "redirect:/customers/login";
+    	}
+    	if (!customerId.equals(id)) {
+            return "redirect:/access-denied";  // یا هر صفحه خطایی که تعریف کردی
+    	}
+    	Customer customer = customerService.findById(customerId);
         model.addAttribute("firstName", customer.getFirstName());
         return "dashboard";
     }
@@ -64,27 +73,27 @@ public class CustomerController {
     }
 
     @PostMapping("/signup")
-    public String signupCustomer(@ModelAttribute Customer customer) {
+    public String signupCustomer(@ModelAttribute Customer customer, Model model) {
     	   Customer existing = customerService.findByEmail(customer.getEmail());
 
     	    if (existing != null) {
-    	        
-    	        return "signup_error";  
+    	        model.addAttribute("error","the Email exists");
+    	    	return "signup";
     	    }
-    	
+   
     	
     	customerService.createCustomer(customer);
         return "redirect:/customers/login";
     }
 
 
-    @GetMapping("/reservations")
-    public String showCustomerReservations(HttpSession session, Model model) {
-        Customer customer = (Customer) session.getAttribute("loggedInCustomer");
-        if (customer == null) {
-            return "redirect:/customers/login";
-        }
-        List<Reservation> reservations = reservationService.findByCustomer(customer);
+    @GetMapping("/reservations/{customerId}")
+    public String showCustomerReservations(@PathVariable Long customerId,HttpSession session, Model model) {
+    	Long loggedInCustomerId = (Long) session.getAttribute("loggedInCustomerId");
+    	if (loggedInCustomerId == null ||  !loggedInCustomerId.equals(customerId)) {
+    	    return "redirect:/customers/login";
+    	}
+        List<Reservation> reservations = reservationService.findByCustomerId(customerId);
         model.addAttribute("reservations", reservations);
         session.setAttribute("reservationFormAllowed", true);
 
@@ -92,87 +101,116 @@ public class CustomerController {
     }
 
    
-  
-    @PostMapping("/reservations/delete/{id}")
-    public String deleteReservation(@PathVariable Long id, HttpSession session) {
-        Customer customer = (Customer) session.getAttribute("loggedInCustomer");
-        if (customer == null) {
-            return "redirect:/customers/login";
-        }
+    @PostMapping("/reservations/delete/{customerId}/{reservationId}")
+    public String deleteReservation( @PathVariable Long customerId,
+    	    @PathVariable Long reservationId, HttpSession session) {
+    	Long loggedInCustomerId = (Long) session.getAttribute("loggedInCustomerId");
+    	if (loggedInCustomerId == null ||  !loggedInCustomerId.equals(customerId)) {
+    	    return "redirect:/customers/login";
+    	}
+    	
         Boolean allowed = (Boolean) session.getAttribute("reservationFormAllowed");
         if (allowed == null || !allowed) {
 
             return "edition_expired";  
         }
-        Reservation reservation = reservationService.findById(id);
-        if (reservation != null && reservation.getCustomer().getId().equals(customer.getId())) {
-            System.out.println("Deleting reservation with ID: " + id);
-            reservationService.deleteReservation(id);
+        Reservation reservation = reservationService.findById(reservationId);
+        if (reservation != null && reservation.getCustomer().getId().equals(customerId)) {
+            reservationService.deleteReservation(reservationId);
         } else {
             System.out.println("Reservation not found or user mismatch");
         }
         session.removeAttribute("reservationFormAllowed");
 
-        return "redirect:/customers/reservations";
+        return "redirect:/customers/reservations/" + customerId;
+
+    }
+    @GetMapping("/reservations/{customerId}/details/{reservationId}")
+    public String showReservationDetails(@PathVariable Long customerId,
+                                         @PathVariable Long reservationId,
+                                         HttpSession session, Model model) {
+        Long loggedInCustomerId = (Long) session.getAttribute("loggedInCustomerId");
+        if (loggedInCustomerId == null || !loggedInCustomerId.equals(customerId)) {
+            return "redirect:/customers/login";
+        }
+        
+        Reservation reservation = reservationService.findById(reservationId);
+        if (reservation == null || !reservation.getCustomer().getId().equals(customerId)) {
+            return "error";
+        }
+        
+        model.addAttribute("reservation", reservation);
+        return "reservation_details";
     }
 
 
 
-    // نمایش فرم ویرایش
-    @GetMapping("/reservations/edit/{id}")
-    public String showEditReservationForm(@PathVariable Long id, HttpSession session, Model model) {
-        Customer customer = (Customer) session.getAttribute("loggedInCustomer");
-        if (customer == null) {
-            System.out.println("Customer not logged in. Redirecting to login.");
+    @GetMapping("/reservations/edit/{customerId}/{reservationId}")
+    public String showEditReservationForm(
+            @PathVariable Long customerId,
+            @PathVariable Long reservationId,
+            HttpSession session,
+            Model model) {
+
+        Long loggedInCustomerId = (Long) session.getAttribute("loggedInCustomerId");
+        if (loggedInCustomerId == null) {
             return "redirect:/customers/login";
         }
+        if (!loggedInCustomerId.equals(customerId)) {
+            return "redirect:/access-denied";  // صفحه خطا یا دسترسی ممنوع
+        }
 
-        Reservation reservation = reservationService.findById(id);
+        Reservation reservation = reservationService.findById(reservationId);
         if (reservation == null) {
-            System.out.println("Reservation not found for id: " + id);
+            System.out.println("Reservation not found for id: " + reservationId);
             return "redirect:/customers/reservations";
         }
 
-        if (!reservation.getCustomer().getId().equals(customer.getId())) {
+        if (!reservation.getCustomer().getId().equals(customerId)) {
             System.out.println("IDs not matching!");
             return "redirect:/customers/reservations";
         }
 
-
         if (reservation.getEditCount() >= 1) {
             System.out.println("Reservation already edited once.");
-            return "redirect:/customers/reservations";
-        }
-        if (reservation.getDate().isBefore(LocalDate.now())) {
-            
-        	return "reservation_error";
+            return "redirect:/customers/reservations/" + customerId;
         }
 
-        System.out.println("Reservation found and ready for editing.");
+        if (reservation.getDate().isBefore(LocalDate.now())) {
+            return "reservation_error";  // صفحه خطا برای رزروهای گذشته
+        }
+
         model.addAttribute("reservation", reservation);
-        return "edit_reservation_form";  // صفحه فرم ویرایش
+        return "edit_reservation_form";  // صفحه فرم ویرایش رزرو
     }
 
 
 
-    @PostMapping("/reservations/edit/{id}")
-    public String updateReservation(@PathVariable Long id,
-                                    @ModelAttribute("reservation") Reservation updatedReservation,
-                                    HttpSession session) {
+    @PostMapping("/reservations/edit/{customerId}/{reservationId}")
+    public String updateReservation(
+            @PathVariable Long customerId,
+            @PathVariable Long reservationId,
+            @ModelAttribute("reservation") Reservation updatedReservation,
+            HttpSession session) {
 
-        Customer customer = (Customer) session.getAttribute("loggedInCustomer");
-        if (customer == null) {
+        Long loggedInCustomerId = (Long) session.getAttribute("loggedInCustomerId");
+        if (loggedInCustomerId == null) {
             return "redirect:/customers/login";
         }
 
-        Reservation existingReservation = reservationService.findByIdWithTables(id);
-        if (existingReservation == null || !existingReservation.getCustomer().getId().equals(customer.getId())) {
-            return "error";
+        // چک کردن اینکه مشتری در آدرس URL با مشتری وارد شده در سشن یکی باشه
+        if (!loggedInCustomerId.equals(customerId)) {
+            return "redirect:/access-denied";  // یا صفحه خطای مناسب
+        }
+
+        Reservation existingReservation = reservationService.findByIdWithTables(reservationId);
+        if (existingReservation == null || !existingReservation.getCustomer().getId().equals(customerId)) {
+            return "error";  // یا صفحه خطای مناسب
         }
 
         // اجازه فقط یک‌بار ویرایش
         if (existingReservation.getEditCount() >= 1) {
-        	 return "redirect:/customers/reservations";
+        	return "redirect:/customers/reservations/" + customerId;
         }
 
         List<RestaurantTable> tables = existingReservation.getTables();
@@ -184,9 +222,11 @@ public class CustomerController {
         if (updatedReservation.getNumberOfPeople() > totalCapacity) {
             return "reservation_error2";
         }
+
         if (updatedReservation.getDate().isBefore(LocalDate.now())) {
             return "reservation_error";
         }
+
         for (RestaurantTable table : tables) {
             if (reservationService.isTableReservedForAnotherReservation(
                     table.getId(),
@@ -197,9 +237,7 @@ public class CustomerController {
             }
         }
 
-        
-
-        // بروزرسانی اطلاعات
+        // بروز رسانی اطلاعات رزرو
         existingReservation.setDate(updatedReservation.getDate());
         existingReservation.setTimeSlot(updatedReservation.getTimeSlot());
         existingReservation.setNumberOfPeople(updatedReservation.getNumberOfPeople());
@@ -207,7 +245,8 @@ public class CustomerController {
 
         reservationService.save(existingReservation);
 
-        return "redirect:/customers/reservations";
+        return "redirect:/customers/reservations/" + customerId;
+
     }
 
 

@@ -13,8 +13,8 @@
     </div>
 
     <div class="link-group">
-		<a th:href="@{/restaurants}">Return list of Restaurants</a>
-		<a th:href="@{/customers/dashboard}">Return to Dashboard</a>
+		<a th:href="@{/customers/reservations/{customerId}(customerId=${reservation.customer.id})}">Back to My Reservations</a>
+		<a th:href="@{/customers/dashboard/{id}(id=${session.loggedInCustomerId})}">Back to Dashboard</a>
     </div>
 
 </body>

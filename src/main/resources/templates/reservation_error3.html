@@ -9,7 +9,8 @@
 	<div class="error-box">
     <p>You cannot select more people than the table(s) capacity</p>
     
-    <a th:href="@{/customers/reservations}">Return to the list of Reservations</a>
+	<a th:href="@{/customers/reservations/{customerId}(customerId=${reservation.customer.id})}">Back to My Reservations</a>
+	<a th:href="@{/customers/dashboard/{id}(id=${session.loggedInCustomerId})}">Back to Dashboard</a>
 </div>
 </body>
 </html>

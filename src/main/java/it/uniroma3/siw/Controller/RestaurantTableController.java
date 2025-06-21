@@ -4,7 +4,6 @@ import it.uniroma3.siw.Model.RestaurantTable;
 import it.uniroma3.siw.Service.RestaurantTableService;
 import jakarta.servlet.http.HttpSession;
 import it.uniroma3.siw.Service.RestaurantService;
-import it.uniroma3.siw.Model.Customer;
 import it.uniroma3.siw.Model.Restaurant;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -24,15 +23,10 @@ public class RestaurantTableController {
 
     @Autowired
     private RestaurantService restaurantService;
-    private Customer getLoggedInCustomer(HttpSession session) {
-        return (Customer) session.getAttribute("loggedInCustomer");
-    }
+  
     @GetMapping
     public String getTablesByRestaurant(@PathVariable Long restaurantId,HttpSession session, Model model) {
-    	Customer customer = getLoggedInCustomer(session);
-    	if (customer == null) {
-    	    return "redirect:/customers/login";
-    	}
+    	
     	List<RestaurantTable> tables = tableService.getTablesByRestaurantId(restaurantId);
         model.addAttribute("tables", tables);
 
@@ -48,18 +42,20 @@ public class RestaurantTableController {
 
     // تغییر مسیر به /reservations/new با ارسال پارامترهای میزها به صورت کوئری
     @PostMapping("/select")
-    public String postSelectedTables(@PathVariable Long restaurantId,HttpSession session,
+    public String postSelectedTables(HttpSession session,
                                      @RequestParam(name = "tableIds") List<Long> selectedTableIds) {
 
-    	Customer customer = getLoggedInCustomer(session);
-    	if (customer == null) {
-    	    return "redirect:/customers/login";
-    	}
+        Long loggedInCustomerId = (Long) session.getAttribute("loggedInCustomerId");
+        if (loggedInCustomerId == null) {
+            return "redirect:/customers/login";  // هدایت به صفحه لاگین
+        }
 
-    	String tableIdsParam = selectedTableIds.stream()
+        String tableIdsParam = selectedTableIds.stream()
                 .map(String::valueOf)
                 .collect(Collectors.joining(","));
 
-        return "redirect:/reservations/new?tableIds=" + tableIdsParam;
+        return "redirect:/customers/" + loggedInCustomerId + "/reservations/new?tableIds=" + tableIdsParam;
     }
+
+
 }

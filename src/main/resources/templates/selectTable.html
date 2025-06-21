@@ -13,8 +13,7 @@
 
     <!-- اگر می‌خوای فرم رزرو میز بذاری، اینجا اضافه کن -->
 
-    <a th:href="@{/restaurants/{id}/tables(id=${table.restaurant.id})}">Back to Tables</a>
 </body>
-<a href="/customers/dashboard" class="top-left-link">Dashboard</a>
+<a th:href="@{/customers/dashboard/{id}(id=${session.loggedInCustomerId})}" class="top-left-link">Dashboard</a>
 
 </html>

@@ -7,8 +7,9 @@
 <body>
     <h2>Edit Reservation</h2>
 	<p style="color: red; font-weight: bold;">You can only edit your reservation once.</p>
-    <form th:action="@{/customers/reservations/edit/{id}(id=${reservation.id})}" 
-          th:object="${reservation}" method="post">
+	<form th:action="@{/customers/reservations/edit/{customerId}/{reservationId}(customerId=${reservation.customer.id}, reservationId=${reservation.id})}"
+	      th:object="${reservation}" method="post">
+
 
         <label for="numberOfPeople">Number of People:</label>
         <input type="number" id="numberOfPeople" th:field="*{numberOfPeople}" min="1" required />
@@ -30,8 +31,8 @@
         <button type="submit">Save Changes</button>
     </form>
 
-    <a href="/customers/reservations">Back to My Reservations</a>
-	<a href="/customers/dashboard" class="top-left-link">Dashboard</a>
+	<a th:href="@{/customers/reservations/{customerId}(customerId=${reservation.customer.id})}">Back to My Reservations</a>
+	<a th:href="@{/customers/dashboard/{id}(id=${session.loggedInCustomerId})}">Back to Dashboard</a>
 
 </body>
 </html>

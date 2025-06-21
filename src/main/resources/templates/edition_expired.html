@@ -9,8 +9,8 @@
     
     <p>The Edition form has already been submitted or has expired</p>
     
-    <a th:href="@{/customers/reservations}">Return to the list of Reservations</a>
-	<a href="/customers/dashboard" class="top-left-link">Dashboard</a>
+	<a th:href="@{/customers/reservations/{customerId}(customerId=${reservation.customer.id})}">Back to My Reservations</a>
+	<a th:href="@{/customers/dashboard/{id}(id=${session.loggedInCustomerId})}">Back to Dashboard</a>
 
 </body>
 </html>

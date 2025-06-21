@@ -32,7 +32,7 @@
             </ul>
         </th:block>
     </th:block>
-	<a href="/customers/dashboard" class="top-left-link">Dashboard</a>
+	<a th:href="@{/customers/dashboard/{id}(id=${session.loggedInCustomerId})}">Back to Dashboard</a>
 
     <a href="/restaurants">Back to Restaurants</a>
 </body>

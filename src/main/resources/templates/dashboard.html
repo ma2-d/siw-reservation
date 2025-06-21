@@ -7,7 +7,7 @@
 <body>
     <h1>Welcome <span th:text="${firstName}">User</span></h1>
     <p><a th:href="@{/restaurants}">View Restaurants</a></p>
-    <p><a th:href="@{/customers/reservations}">My Reservations</a></p>
+	<a th:href="@{/customers/reservations/{id}(id=${session.loggedInCustomerId})}">My Reservations</a>
 	<p><a th:href="@{/home}">Home</a></p>
 </body>
 </html>

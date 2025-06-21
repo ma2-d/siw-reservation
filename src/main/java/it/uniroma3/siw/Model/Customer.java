@@ -17,7 +17,7 @@ public class Customer {
 	public void setId(Long id) {
 		this.id = id;
 	}
-	
+
 	@Column(nullable = false)
 	private String firstName;
 	@Column(nullable = false)

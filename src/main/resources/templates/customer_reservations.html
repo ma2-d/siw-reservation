@@ -27,19 +27,22 @@
                     <td th:text="${#temporals.format(reservation.date, 'dd/MM/yyyy')}"></td>
                     <td th:text="${reservation.timeSlot}"></td>
                     <td>
-                        <a th:href="@{/reservations/details/{id}(id=${reservation.id})}">View Details</a>
+						<a th:href="@{/customers/reservations/{customerId}/details/{reservationId}(customerId=${session.loggedInCustomerId}, reservationId=${reservation.id})}">View Details</a>
                     </td>
                     <td>
-						<form th:action="@{/customers/reservations/delete/{id}(id=${reservation.id})}" method="post" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this reservation?');">
+						<form th:action="@{/customers/reservations/delete/{customerId}/{reservationId}(customerId=${session.loggedInCustomerId}, reservationId=${reservation.id})}" 
+						      method="post" style="display:inline;" 
+						      onsubmit="return confirm('Are you sure you want to delete this reservation?');">
 						    <button type="submit">Delete</button>
 						</form>
-                        <a th:href="@{/customers/reservations/edit/{id}(id=${reservation.id})}">Edit</a>
+
+					<a th:href="@{/customers/reservations/edit/{customerId}/{reservationId}(customerId=${session.loggedInCustomerId}, reservationId=${reservation.id})}">Edit</a>
                     </td>
                 </tr>
             </tbody>
         </table>
     </div>
 
-    <a href="/customers/dashboard">Back to Dashboard</a>
+	<a th:href="@{/customers/dashboard/{id}(id=${session.loggedInCustomerId})}">Back to Dashboard</a>
 </body>
 </html>

@@ -3,6 +3,7 @@ package it.uniroma3.siw.Controller;
 import it.uniroma3.siw.Model.Customer;
 import it.uniroma3.siw.Model.RestaurantTable;
 import it.uniroma3.siw.Model.Reservation;
+import it.uniroma3.siw.Service.CustomerService;
 import it.uniroma3.siw.Service.ReservationService;
 import it.uniroma3.siw.Service.RestaurantTableService;
 import jakarta.servlet.http.HttpSession;
@@ -15,25 +16,27 @@ import org.springframework.web.bind.annotation.*;
 import java.time.LocalDate;
 import java.util.List;
 @Controller
+@RequestMapping("/customers/{customerId}/reservations")
 public class ReservationController {
 
     @Autowired
     private ReservationService reservationService;
+    @Autowired
+    private CustomerService customerService;
+
 
     @Autowired
     private RestaurantTableService tableService;
-    private Customer getLoggedInCustomer(HttpSession session) {
-        return (Customer) session.getAttribute("loggedInCustomer");
-    }
+ 
 
 
-    @GetMapping("/reservations/new")
-    public String showReservationForm(@RequestParam(required = false) List<Long> tableIds,HttpSession session, Model model) {
+    @GetMapping("/new")
+    public String showReservationForm(@PathVariable Long customerId,@RequestParam(required = false) List<Long> tableIds,HttpSession session, Model model) {
         
-    	Customer customer = getLoggedInCustomer(session);
-    	if (customer == null) {
-    	    return "redirect:/customers/login";
-    	}
+        Long loggedInCustomerId = (Long) session.getAttribute("loggedInCustomerId");
+        if (loggedInCustomerId == null || !loggedInCustomerId.equals(customerId)) {
+            return "redirect:/customers/login";
+        }
 
     	if (tableIds != null && !tableIds.isEmpty()) {
             model.addAttribute("selectedTableIds", tableIds);
@@ -44,18 +47,22 @@ public class ReservationController {
         
     }
 
-    @PostMapping("/reservations/new")
+    @PostMapping("/new")
     public String createReservation(@RequestParam List<Long> tableIds,
                                     @RequestParam LocalDate date,
                                     @RequestParam String timeSlot,
                                     @RequestParam int numberOfPeople,
                                     HttpSession session,
-                                    Model model) {
+                                    Model model,@PathVariable Long customerId) {
 
-        Customer customer = (Customer) session.getAttribute("loggedInCustomer");
-        if (customer == null) {
+        Long loggedInCustomerId = (Long) session.getAttribute("loggedInCustomerId");
+        if (loggedInCustomerId == null || !loggedInCustomerId.equals(customerId)) {
             return "redirect:/customers/login";
         }
+
+    	// اینجا می‌تونی با customerId از دیتابیس اطلاعات کامل مشتری رو بگیری
+    	Customer customer = customerService.findById(customerId);
+
         if (date.isBefore(LocalDate.now())) {
             
         	return "reservation_error";
@@ -96,20 +103,19 @@ public class ReservationController {
 
         reservationService.save(reservation);
         session.removeAttribute("reservationFormAllowed");
+        System.out.println("Saved reservation ID: " + reservation.getId());
 
-        return "redirect:/reservations/success/" + reservation.getId();
+        return "redirect:/customers/" + customerId + "/reservations/success/" + reservation.getId();
     }
 
-    @GetMapping("/reservations/success/{id}")
-    public String showSuccessPage(@PathVariable Long id,HttpSession session, Model model) {
-    	Customer customer = getLoggedInCustomer(session);
-    	if (customer == null) {
-    	    return "redirect:/customers/login";
-    	}
-
+    @GetMapping("/success/{reservationId}")
+    public String showSuccessPage(@PathVariable("reservationId") Long reservationId,HttpSession session, Model model,@PathVariable Long customerId) {
+        Long loggedInCustomerId = (Long) session.getAttribute("loggedInCustomerId");
+        if (loggedInCustomerId == null || !loggedInCustomerId.equals(customerId)) {
+            return "redirect:/customers/login";
+        }
     	
-    	
-    	Reservation reservation = reservationService.findById(id);
+    	Reservation reservation = reservationService.findById(reservationId);
         if (reservation == null) {
             return "error";
         }
@@ -117,18 +123,6 @@ public class ReservationController {
         return "reservation_success";
     }
 
-    @GetMapping("/reservations/details/{id}")
-    public String showReservationDetails(@PathVariable Long id,HttpSession session, Model model) {
-    	Customer customer = getLoggedInCustomer(session);
-    	if (customer == null) {
-    	    return "redirect:/customers/login";
-    	}
 
-    	Reservation reservation = reservationService.findById(id);
-        if (reservation == null) {
-            return "error";
-        }
-        model.addAttribute("reservation", reservation);
-        return "reservation_details";
-    }
+
 }
