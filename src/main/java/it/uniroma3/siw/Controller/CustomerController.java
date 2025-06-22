@@ -80,6 +80,9 @@ public class CustomerController {
     	        model.addAttribute("error","the Email exists");
     	    	return "signup";
     	    }
+
+    	    
+  
    
     	
     	customerService.createCustomer(customer);
